@@ -1,0 +1,73 @@
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/sora/500.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --background-alt: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 151 68% 44%;
+    --primary-foreground: 222 47% 11%;
+    --primary-muted: 145 60% 94%;
+    --primary-dark: 153 72% 34%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 158 64% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 151 68% 44%;
+    --radius: 0.5rem;
+    --metric-positive: 151 68% 44%;
+    --metric-negative: 0 84% 60%;
+    --metric-neutral: 215 16% 45%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 151 68% 44%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 145 60% 94%;
+    --sidebar-accent-foreground: 153 72% 34%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 151 68% 44%;
+    --gradient-coral: linear-gradient(110deg, #4ade80 0%, #22c55e 100%);
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display; letter-spacing: 0; }
+  a { @apply transition-colors; }
+  ::selection { @apply bg-primary/20 text-foreground; }
+}
+
+@layer components {
+  .section-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10; }
+  .section-pad { @apply py-20 md:py-28 lg:py-32; }
+  .eyebrow { @apply mb-5 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase text-primary; letter-spacing: .12em; }
+  .gradient-text { @apply bg-clip-text text-transparent; background-image: var(--gradient-coral); }
+  .grid-surface { background-image: linear-gradient(hsl(var(--border) / .85) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / .85) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 90%); }
+  .glass { @apply border border-border bg-white/85 backdrop-blur-xl shadow-sm; }
+}
+
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(500%); } }
+.workflow-shell::after { content: ""; position: absolute; inset-block: 0; width: 18%; background: linear-gradient(90deg, transparent, hsl(var(--primary) / .08), transparent); animation: scan 7s linear infinite; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
