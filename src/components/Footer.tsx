@@ -19,7 +19,33 @@ const Footer = () => {
             <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800">Tell Us About Your Project <ArrowUpRight size={15} /></a>
           </div>
           <div><p className="mb-4 text-sm font-semibold text-foreground">Services</p><nav className="flex flex-col gap-3 text-sm text-muted-foreground"><a href="#services" className="hover:text-emerald-700 transition-colors">AI Agents & Automation</a><a href="#services" className="hover:text-emerald-700 transition-colors">SaaS Development</a><a href="#services" className="hover:text-emerald-700 transition-colors">Custom Software</a><a href="#services" className="hover:text-emerald-700 transition-colors">MVP Engineering</a></nav></div>
-          <div><p className="mb-4 text-sm font-semibold text-foreground">Company</p><nav className="flex flex-col gap-3 text-sm text-muted-foreground"><a href="#work" className="hover:text-emerald-700 transition-colors">Selected Work</a><a href="#process" className="hover:text-emerald-700 transition-colors">Process</a><a href="#faq" className="hover:text-emerald-700 transition-colors">FAQ</a><a href="#contact" className="hover:text-emerald-700 transition-colors">Contact</a></nav><div className="mt-5 flex gap-3"><span className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-white text-muted-foreground hover:text-emerald-700 hover:border-emerald-300 transition-colors cursor-pointer" aria-label="LinkedIn placeholder"><Linkedin size={16} /></span><span className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-white text-muted-foreground hover:text-emerald-700 hover:border-emerald-300 transition-colors cursor-pointer" aria-label="Email placeholder"><Mail size={16} /></span></div></div>
+          <div>
+            <p className="mb-4 text-sm font-semibold text-foreground">Company</p>
+            <nav className="flex flex-col gap-3 text-sm text-muted-foreground">
+              <a href="#work" className="hover:text-emerald-700 transition-colors">Selected Work</a>
+              <a href="#process" className="hover:text-emerald-700 transition-colors">Process</a>
+              <a href="#faq" className="hover:text-emerald-700 transition-colors">FAQ</a>
+              <a href="#contact" className="hover:text-emerald-700 transition-colors">Contact</a>
+            </nav>
+            <div className="mt-5 flex gap-3">
+              <a
+                href="https://www.linkedin.com/company/anvion-labs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-white text-muted-foreground hover:text-emerald-700 hover:border-emerald-300 transition-colors"
+                aria-label="Anvion Labs LinkedIn"
+              >
+                <Linkedin size={16} />
+              </a>
+              <a
+                href="mailto:anvion.lab@gmail.com"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-white text-muted-foreground hover:text-emerald-700 hover:border-emerald-300 transition-colors"
+                aria-label="Email Anvion Labs"
+              >
+                <Mail size={16} />
+              </a>
+            </div>
+          </div>
         </div>
         <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {year} Anvion Labs. All rights reserved.</p><div className="flex gap-5"><span>Privacy</span><span>Terms</span></div></div>
       </div>
