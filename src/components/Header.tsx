@@ -64,7 +64,9 @@ const Header = () => {
           {/* Right Actions (CTA & Mobile Menu Button) */}
           <div className="flex items-center gap-2 z-10">
             <a
-              href="#contact"
+              href="https://calendly.com/anvion-lab/30min"
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(
                 "hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md",
                 "bg-gradient-to-r from-emerald-400 to-green-400 text-slate-950 border border-emerald-300/60",
@@ -137,7 +139,9 @@ const Header = () => {
                 </a>
               ))}
               <a
-                href="#contact"
+                href="https://calendly.com/anvion-lab/30min"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}
                 className={cn(
                   "mt-2 mx-4 px-5 py-3 text-base font-semibold rounded-md text-center",
