@@ -25,8 +25,10 @@ dist-ssr
 
 # Environment variables
 .env
-.env.*
+.env.local
+.env.*.local
 !.env.example
+!.env.production
 
 # Vite cache & temp files
 *.timestamp-*.mjs
