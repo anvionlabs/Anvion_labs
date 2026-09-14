@@ -24,7 +24,8 @@ const ContactForm = () => {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from("contact_inquiries").insert({
+
+    const payload = {
       name: String(data.get("name") ?? "").trim(),
       work_email: String(data.get("work_email") ?? "").trim(),
       company: String(data.get("company") ?? "").trim(),
@@ -33,22 +34,70 @@ const ContactForm = () => {
       budget,
       timeline,
       project_details: String(data.get("project_details") ?? "").trim(),
-    });
-    setSubmitting(false);
-    if (error) {
-      toast.error("Your enquiry could not be sent. Please check the details and try again.");
-      return;
+    };
+
+    // 1. Dispatch formatted email directly to anvion.lab@gmail.com
+    let emailSent = false;
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/anvion.lab@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          Name: payload.name,
+          "Work Email": payload.work_email,
+          Company: payload.company,
+          Website: payload.website || "Not provided",
+          "Project Type": payload.project_type,
+          Budget: payload.budget,
+          Timeline: payload.timeline,
+          "Project Details": payload.project_details,
+          _subject: `🚀 New Lead: ${payload.name} from ${payload.company} - Anvion Labs`,
+          _replyto: payload.work_email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const resData = await response.json().catch(() => null);
+      if (response.ok || (resData && (resData.success === "true" || resData.message?.includes("Activation")))) {
+        emailSent = true;
+      }
+    } catch (err) {
+      console.error("Email dispatch failed:", err);
     }
-    setSubmitted(true);
-    form.reset();
-    setProjectType(""); setBudget(""); setTimeline("");
+
+    // 2. Also archive lead in Supabase database
+    let supabaseSaved = false;
+    try {
+      const { error } = await supabase.from("contact_inquiries").insert(payload);
+      if (!error) supabaseSaved = true;
+    } catch (err) {
+      console.warn("Database archive failed:", err);
+    }
+
+    setSubmitting(false);
+
+    if (emailSent || supabaseSaved) {
+      setSubmitted(true);
+      form.reset();
+      setProjectType("");
+      setBudget("");
+      setTimeline("");
+      toast.success("Enquiry sent! We have received your project details.");
+    } else {
+      toast.error("Your enquiry could not be sent. Please email us directly at anvion.lab@gmail.com.");
+    }
   };
 
   if (submitted) return (
     <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-border bg-white p-8 text-center shadow-lg shadow-slate-200/50">
       <span className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600"><CheckCircle2 size={28} /></span>
       <h3 className="text-2xl font-semibold">Your project is on our radar.</h3>
-      <p className="mt-3 max-w-sm text-muted-foreground">Thanks for the context. Anvion Labs will review your enquiry and follow up using your work email.</p>
+      <p className="mt-3 max-w-sm text-muted-foreground">
+        Thanks for reaching out! We've received your enquiry at <strong>anvion.lab@gmail.com</strong> and will follow up with you shortly.
+      </p>
       <Button variant="outline" className="mt-7" onClick={() => setSubmitted(false)}>Send another enquiry</Button>
     </div>
   );
