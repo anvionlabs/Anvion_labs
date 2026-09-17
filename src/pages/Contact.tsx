@@ -67,8 +67,27 @@ const Contact = () => {
     },
   });
 
-  const onSubmit = (data: ContactFormData) => {
-    console.log("Form submitted:", data);
+  const onSubmit = async (data: ContactFormData) => {
+    try {
+      await fetch("https://formsubmit.co/ajax/contact@anvionlabs.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          Name: data.name,
+          Email: data.email,
+          Message: data.message,
+          _subject: `🚀 New Contact Message: ${data.name} - Anvion Labs`,
+          _replyto: data.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+    } catch (err) {
+      console.error("Failed to submit contact form:", err);
+    }
     setIsSubmitted(true);
   };
 
@@ -327,14 +346,14 @@ const Contact = () => {
                       Prefer email?
                     </p>
                     <a
-                      href="mailto:hello@alexmorgan.com"
+                      href="mailto:contact@anvionlabs.com"
                       className={cn(
                         "inline-flex items-center gap-1 font-semibold text-foreground",
                         "transition-all duration-300",
                         "hover:text-primary hover:gap-2"
                       )}
                     >
-                      hello@alexmorgan.com
+                      contact@anvionlabs.com
                       <ArrowRight size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </a>
                   </div>

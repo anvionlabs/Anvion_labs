@@ -38,13 +38,20 @@ const Footer = () => {
                 <Linkedin size={16} />
               </a>
               <a
-                href="mailto:anvion.lab@gmail.com"
+                href="mailto:contact@anvionlabs.com"
                 className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-white text-muted-foreground hover:text-emerald-700 hover:border-emerald-300 transition-colors"
                 aria-label="Email Anvion Labs"
+                title="contact@anvionlabs.com"
               >
                 <Mail size={16} />
               </a>
             </div>
+            <a
+              href="mailto:contact@anvionlabs.com"
+              className="mt-3 inline-block text-xs font-medium text-muted-foreground hover:text-emerald-700 transition-colors"
+            >
+              contact@anvionlabs.com
+            </a>
           </div>
         </div>
         <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {year} Anvion Labs. All rights reserved.</p><div className="flex gap-5"><span>Privacy</span><span>Terms</span></div></div>

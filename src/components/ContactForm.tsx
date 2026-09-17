@@ -36,10 +36,10 @@ const ContactForm = () => {
       project_details: String(data.get("project_details") ?? "").trim(),
     };
 
-    // 1. Dispatch formatted email directly to anvion.lab@gmail.com
+    // 1. Dispatch formatted email directly to contact@anvionlabs.com
     let emailSent = false;
     try {
-      const response = await fetch("https://formsubmit.co/ajax/anvion.lab@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/contact@anvionlabs.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -87,7 +87,7 @@ const ContactForm = () => {
       setTimeline("");
       toast.success("Enquiry sent! We have received your project details.");
     } else {
-      toast.error("Your enquiry could not be sent. Please email us directly at anvion.lab@gmail.com.");
+      toast.error("Your enquiry could not be sent. Please email us directly at contact@anvionlabs.com.");
     }
   };
 
@@ -96,7 +96,7 @@ const ContactForm = () => {
       <span className="mb-5 grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600"><CheckCircle2 size={28} /></span>
       <h3 className="text-2xl font-semibold">Your project is on our radar.</h3>
       <p className="mt-3 max-w-sm text-muted-foreground">
-        Thanks for reaching out! We've received your enquiry at <strong>anvion.lab@gmail.com</strong> and will follow up with you shortly.
+        Thanks for reaching out! We've received your enquiry and will follow up with you shortly from <strong>contact@anvionlabs.com</strong>.
       </p>
       <Button variant="outline" className="mt-7" onClick={() => setSubmitted(false)}>Send another enquiry</Button>
     </div>
