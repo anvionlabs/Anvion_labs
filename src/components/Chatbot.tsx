@@ -385,7 +385,7 @@ export const Chatbot = () => {
           onClick={handleOpen}
           aria-label={isOpen ? "Close Anvion AI Chat" : "Open Anvion AI Chat"}
           className={cn(
-            "group relative flex h-14 w-14 items-center justify-center rounded-full transition-all duration-300",
+            "group relative flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300",
             // Lightest green gradient matching the website buttons
             "bg-gradient-to-r from-emerald-400 via-emerald-500 to-green-400 text-slate-950",
             "border border-emerald-300/80 shadow-xl shadow-emerald-500/35",
@@ -421,60 +421,34 @@ export const Chatbot = () => {
           aria-label="Anvion Labs AI Assistant"
           className={cn(
             "fixed z-50 flex flex-col overflow-hidden",
-            "bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[660px] h-[84vh]",
+            "bottom-20 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[300px] max-h-[480px] h-[70vh]",
             // Glassmorphic light green styling
             "rounded-2xl border border-emerald-500/25 bg-white shadow-2xl shadow-slate-900/20",
             "animate-in fade-in slide-in-from-bottom-5 duration-300"
           )}
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-emerald-500/20 bg-gradient-to-r from-emerald-50 via-emerald-100/50 to-green-50 px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-green-500 text-slate-950 shadow-md shadow-emerald-500/25">
-                <Bot size={22} className="stroke-[2.2]" />
-                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+          <div className="flex items-center justify-between border-b border-slate-100 bg-white px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <Bot size={18} className="stroke-[2.2]" />
+                <span className="absolute bottom-0 right-0 h-2 w-2 rounded-full border-2 border-white bg-emerald-500" />
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <h3 className="font-semibold text-sm text-slate-900">Anvion Assistant</h3>
-                  <span className="flex items-center gap-1 rounded bg-emerald-100/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-800 border border-emerald-300/60">
-                    <Zap size={9} className="fill-emerald-700 text-emerald-700" /> Groq AI
-                  </span>
-                </div>
-                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Ultra-fast responses • Online
+                <h3 className="font-bold text-[14px] text-slate-900 leading-tight">Anvion AI Agent</h3>
+                <p className="text-[12px] text-slate-500 flex items-center gap-1 mt-0.5">
+                  <Sparkles size={10} className="text-emerald-500" /> Online 24/7
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setShowKeyModal(true)}
-                title="Groq API Key configuration"
-                className={cn(
-                  "grid h-8 w-8 place-items-center rounded-lg transition-colors",
-                  hasGroqKey ? "text-emerald-700 hover:bg-emerald-100" : "text-amber-600 hover:bg-amber-50"
-                )}
-                aria-label="Configure Groq Key"
-              >
-                <Key size={15} />
-              </button>
-              <button
-                onClick={resetChat}
-                title="Restart chat"
-                className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-emerald-100/80 hover:text-emerald-800 transition-colors"
-                aria-label="Restart chat"
-              >
-                <RotateCcw size={15} />
-              </button>
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsOpen(false)}
-                title="Close chat"
-                className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-emerald-100/80 hover:text-emerald-800 transition-colors"
+                className="text-slate-400 hover:text-slate-600 transition-colors"
                 aria-label="Close chat"
               >
-                <ChevronDown size={18} />
+                <X size={18} />
               </button>
             </div>
           </div>
@@ -520,21 +494,8 @@ export const Chatbot = () => {
             </div>
           )}
 
-          {/* Quick Notice Banner */}
-          <div className="bg-emerald-50/70 border-b border-emerald-500/10 px-4 py-1.5 text-[11px] font-medium text-emerald-900 flex items-center justify-between">
-            <span className="flex items-center gap-1.5">
-              <Sparkles size={12} className="text-emerald-600" /> Need a formal quote?
-            </span>
-            <a
-              href="mailto:contact@anvionlabs.com"
-              className="text-emerald-700 underline font-semibold hover:text-emerald-900"
-            >
-              contact@anvionlabs.com
-            </a>
-          </div>
-
           {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/40">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#fafafa]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -545,10 +506,10 @@ export const Chatbot = () => {
               >
                 <div
                   className={cn(
-                    "max-w-[86%] rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed shadow-sm",
+                    "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm",
                     msg.sender === "user"
-                      ? "bg-slate-900 text-white rounded-br-sm"
-                      : "bg-white border border-emerald-500/20 text-slate-800 rounded-bl-sm shadow-slate-200/50"
+                      ? "bg-emerald-500 text-white rounded-br-sm"
+                      : "bg-white border border-slate-100 text-slate-700 shadow-slate-200/40"
                   )}
                 >
                   <div className="whitespace-pre-line">
@@ -605,12 +566,11 @@ export const Chatbot = () => {
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-2 bg-white border border-emerald-500/20 rounded-2xl rounded-bl-sm px-4 py-3 w-fit shadow-sm">
-                <span className="text-xs font-medium text-emerald-700">Groq is thinking</span>
+              <div className="flex items-center gap-2 bg-white border border-slate-100 rounded-2xl px-4 py-3 w-fit shadow-sm shadow-slate-200/40">
                 <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: "300ms" }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             )}
@@ -639,47 +599,37 @@ export const Chatbot = () => {
           )}
 
           {/* Input Box Area */}
-          <div className="border-t border-border/80 bg-white p-3">
+          <div className="border-t border-slate-100 bg-white p-3">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="flex items-center gap-2"
+              className="relative flex items-center"
             >
               <Input
                 ref={inputRef}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about AI agents, SaaS, pricing..."
-                className="h-11 rounded-xl border-emerald-500/30 bg-slate-50/70 text-xs sm:text-sm focus-visible:ring-emerald-400 focus-visible:border-emerald-500"
+                placeholder="Ask me anything..."
+                className="h-10 w-full rounded-full border-slate-200 bg-white pl-4 pr-12 text-[13px] text-slate-800 placeholder:text-slate-400 focus-visible:ring-1 focus-visible:ring-emerald-500 focus-visible:border-emerald-500 shadow-sm"
               />
               <Button
                 type="submit"
                 size="icon"
                 disabled={!inputValue.trim() || isTyping}
                 className={cn(
-                  "h-11 w-11 flex-shrink-0 rounded-xl transition-all",
-                  "bg-gradient-to-r from-emerald-400 to-green-400 text-slate-950 shadow-md shadow-emerald-500/25",
-                  "hover:from-emerald-500 hover:to-green-500 disabled:opacity-40"
+                  "absolute right-1.5 h-7 w-7 rounded-full transition-all",
+                  "bg-emerald-500 text-white hover:bg-emerald-600 disabled:opacity-40 shadow-sm shadow-emerald-500/20"
                 )}
                 aria-label="Send message"
               >
-                <Send size={16} />
+                <Send size={13} className="-ml-0.5" />
               </Button>
             </form>
-            <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-muted-foreground">
-              <span className="flex items-center gap-1">
-                Powered by <strong className="text-emerald-700 font-semibold">Groq (Llama 3.3)</strong>
-              </span>
-              <a
-                href="mailto:contact@anvionlabs.com"
-                className="hover:text-emerald-700 transition-colors font-medium"
-              >
-                contact@anvionlabs.com
-              </a>
-            </div>
+            
+
           </div>
         </div>
       )}
