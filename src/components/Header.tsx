@@ -16,10 +16,17 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 20);
+          ticking = false;
+        });
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -29,19 +36,25 @@ const Header = () => {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out",
         isScrolled || isMenuOpen
           ? "bg-white/90 backdrop-blur-md border-b border-border shadow-soft"
-          : "bg-transparent"
+          : "bg-transparent",
       )}
     >
       <div className="section-container">
         <div className="relative flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="#home" className="group flex items-center gap-2.5 z-10" aria-label="Anvion Labs home">
+          <a
+            href="#home"
+            className="group flex items-center gap-2.5 z-10"
+            aria-label="Anvion Labs home"
+          >
             <img
               src="/logo.png"
               alt="Anvion Labs"
               className="h-8 w-8 rounded-lg object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-display text-lg font-semibold text-foreground">Anvion <span className="text-emerald-600">Labs</span></span>
+            <span className="font-display text-lg font-semibold text-foreground">
+              Anvion <span className="text-emerald-600">Labs</span>
+            </span>
           </a>
 
           {/* Centered Desktop Navigation */}
@@ -52,7 +65,7 @@ const Header = () => {
                 href={link.href}
                 className={cn(
                   "relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 rounded-md",
-                  "text-muted-foreground hover:text-foreground hover:bg-slate-100/70"
+                  "text-muted-foreground hover:text-foreground hover:bg-slate-100/70",
                 )}
                 style={{ animationDelay: `${index * 50}ms` }}
               >
@@ -73,7 +86,7 @@ const Header = () => {
                 "shadow-md shadow-emerald-500/25",
                 "transition-all duration-300 ease-out",
                 "hover:shadow-lg hover:shadow-emerald-500/35 hover:scale-105 hover:from-emerald-500 hover:to-green-500",
-                "active:scale-95"
+                "active:scale-95",
               )}
             >
               Book a Free Strategy Call <ArrowUpRight size={15} />
@@ -86,7 +99,7 @@ const Header = () => {
               className={cn(
                 "md:hidden relative overflow-hidden rounded-full",
                 "transition-all duration-300",
-                "hover:bg-primary/10"
+                "hover:bg-primary/10",
               )}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
@@ -94,7 +107,7 @@ const Header = () => {
               <span
                 className={cn(
                   "absolute inset-0 flex items-center justify-center transition-all duration-300",
-                  isMenuOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
+                  isMenuOpen ? "rotate-90 opacity-0" : "rotate-0 opacity-100",
                 )}
               >
                 <Menu size={20} />
@@ -102,7 +115,7 @@ const Header = () => {
               <span
                 className={cn(
                   "absolute inset-0 flex items-center justify-center transition-all duration-300",
-                  isMenuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0"
+                  isMenuOpen ? "rotate-0 opacity-100" : "-rotate-90 opacity-0",
                 )}
               >
                 <X size={20} />
@@ -115,7 +128,7 @@ const Header = () => {
         <div
           className={cn(
             "md:hidden overflow-hidden transition-all duration-500 ease-out",
-            isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+            isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
           )}
         >
           <nav className="py-4 border-t border-border/70 bg-white/95 rounded-b-lg">
@@ -128,7 +141,7 @@ const Header = () => {
                   className={cn(
                     "px-4 py-3 text-base font-medium rounded-md transition-all duration-300",
                     "transform",
-                    "text-muted-foreground hover:text-foreground hover:bg-emerald-50/70 hover:translate-x-2"
+                    "text-muted-foreground hover:text-foreground hover:bg-emerald-50/70 hover:translate-x-2",
                   )}
                   style={{
                     animationDelay: `${index * 50}ms`,
@@ -147,11 +160,11 @@ const Header = () => {
                   "mt-2 mx-4 px-5 py-3 text-base font-semibold rounded-md text-center",
                   "bg-gradient-to-r from-emerald-400 to-green-400 text-slate-950 border border-emerald-300/60",
                   "shadow-md shadow-emerald-500/25",
-                  "transition-all duration-300 hover:from-emerald-500 hover:to-green-500"
+                  "transition-all duration-300 hover:from-emerald-500 hover:to-green-500",
                 )}
               >
-               Book a Free Strategy Call
-             </a>
+                Book a Free Strategy Call
+              </a>
             </div>
           </nav>
         </div>

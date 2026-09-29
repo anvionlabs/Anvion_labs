@@ -1,7 +1,18 @@
 import { useState, useRef, useEffect } from "react";
 import {
-  MessageSquare, X, Send, Bot, Sparkles, RotateCcw, Calendar,
-  Mail, ArrowRight, ChevronDown, Key, Check, Zap
+  MessageSquare,
+  X,
+  Send,
+  Bot,
+  Sparkles,
+  RotateCcw,
+  Calendar,
+  Mail,
+  ArrowRight,
+  ChevronDown,
+  Key,
+  Check,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,7 +51,11 @@ export const Chatbot = () => {
 
   // Groq API Key state
   const [hasGroqKey, setHasGroqKey] = useState<boolean>(
-    Boolean(import.meta.env.VITE_GROQ_API_KEY || (typeof window !== "undefined" && localStorage.getItem("anvion_groq_api_key")))
+    Boolean(
+      import.meta.env.VITE_GROQ_API_KEY ||
+      (typeof window !== "undefined" &&
+        localStorage.getItem("anvion_groq_api_key")),
+    ),
   );
   const [showKeyModal, setShowKeyModal] = useState(false);
   const [customKeyInput, setCustomKeyInput] = useState("");
@@ -62,7 +77,8 @@ export const Chatbot = () => {
         label: "Book Strategy Call",
         icon: Calendar,
         primary: true,
-        action: () => window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+        action: () =>
+          window.open("https://calendly.com/anvion-lab/30min", "_blank"),
       },
       {
         label: "Start a Project",
@@ -126,22 +142,37 @@ export const Chatbot = () => {
     const lower = text.toLowerCase();
     const actions: Message["actions"] = [];
 
-    if (lower.includes("calendly") || lower.includes("call") || lower.includes("book") || lower.includes("meeting") || lower.includes("schedule")) {
+    if (
+      lower.includes("calendly") ||
+      lower.includes("call") ||
+      lower.includes("book") ||
+      lower.includes("meeting") ||
+      lower.includes("schedule")
+    ) {
       actions.push({
         label: "📅 Book 30-Min Strategy Call",
         icon: Calendar,
         primary: true,
-        action: () => window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+        action: () =>
+          window.open("https://calendly.com/anvion-lab/30min", "_blank"),
       });
     }
 
-    if (lower.includes("contact") || lower.includes("quote") || lower.includes("estimate") || lower.includes("proposal") || lower.includes("project")) {
+    if (
+      lower.includes("contact") ||
+      lower.includes("quote") ||
+      lower.includes("estimate") ||
+      lower.includes("proposal") ||
+      lower.includes("project")
+    ) {
       actions.push({
         label: "Start Project Form",
         icon: ArrowRight,
         action: () => {
           setIsOpen(false);
-          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          document
+            .getElementById("contact")
+            ?.scrollIntoView({ behavior: "smooth" });
         },
       });
     }
@@ -150,7 +181,7 @@ export const Chatbot = () => {
       actions.push({
         label: "✉️ Email contact@anvionlabs.com",
         icon: Mail,
-        action: () => window.location.href = "mailto:contact@anvionlabs.com",
+        action: () => (window.location.href = "mailto:contact@anvionlabs.com"),
       });
     }
 
@@ -158,10 +189,17 @@ export const Chatbot = () => {
   };
 
   // Built-in high accuracy fallback when Groq key is absent or unreachable
-  const getFallbackResponse = (userInput: string): { text: string; actions?: Message["actions"] } => {
+  const getFallbackResponse = (
+    userInput: string,
+  ): { text: string; actions?: Message["actions"] } => {
     const text = userInput.toLowerCase();
 
-    if (text.includes("agent") || text.includes("ai") || text.includes("automate") || text.includes("automation")) {
+    if (
+      text.includes("agent") ||
+      text.includes("ai") ||
+      text.includes("automate") ||
+      text.includes("automation")
+    ) {
       return {
         text: "We specialize in autonomous AI agents and automated workflows designed around real operational friction:\n\n• **Customer Support & Triage**: 24/7 intelligent answering, ticket routing, and escalation.\n• **Lead Qualification**: Instant website visitor engagement and CRM sync.\n• **Internal Copilots**: Private document search, data extraction, and executive summaries.\n• **Workflow Orchestration**: Connecting APIs, databases, Slack, and email seamlessly.",
         actions: [
@@ -170,20 +208,28 @@ export const Chatbot = () => {
             icon: ArrowRight,
             action: () => {
               setIsOpen(false);
-              document.getElementById("solutions")?.scrollIntoView({ behavior: "smooth" });
+              document
+                .getElementById("solutions")
+                ?.scrollIntoView({ behavior: "smooth" });
             },
           },
           {
             label: "Book Strategy Call",
             icon: Calendar,
             primary: true,
-            action: () => window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+            action: () =>
+              window.open("https://calendly.com/anvion-lab/30min", "_blank"),
           },
         ],
       };
     }
 
-    if (text.includes("service") || text.includes("what do you do") || text.includes("capabilities") || text.includes("offer")) {
+    if (
+      text.includes("service") ||
+      text.includes("what do you do") ||
+      text.includes("capabilities") ||
+      text.includes("offer")
+    ) {
       return {
         text: "Here is what we build at **Anvion Labs**:\n\n1. **AI Agents & Workflows** — Custom agents with guardrails & CRM integrations.\n2. **SaaS Product Development** — Full-stack web apps from MVP to high-scale multi-tenant architectures.\n3. **Custom Software** — Internal operational platforms, customer portals, and API backends.\n4. **CRM & Business Automation** — Automated pipelines across HubSpot, Salesforce, and custom DBs.\n5. **MVP Engineering** — Rapid 2-4 week product launches with 100% IP ownership.",
         actions: [
@@ -192,7 +238,9 @@ export const Chatbot = () => {
             icon: ArrowRight,
             action: () => {
               setIsOpen(false);
-              document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+              document
+                .getElementById("services")
+                ?.scrollIntoView({ behavior: "smooth" });
             },
           },
           {
@@ -200,14 +248,23 @@ export const Chatbot = () => {
             icon: Mail,
             action: () => {
               setIsOpen(false);
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              document
+                .getElementById("contact")
+                ?.scrollIntoView({ behavior: "smooth" });
             },
           },
         ],
       };
     }
 
-    if (text.includes("cost") || text.includes("price") || text.includes("pricing") || text.includes("budget") || text.includes("rate") || text.includes("fee")) {
+    if (
+      text.includes("cost") ||
+      text.includes("price") ||
+      text.includes("pricing") ||
+      text.includes("budget") ||
+      text.includes("rate") ||
+      text.includes("fee")
+    ) {
       return {
         text: "We offer transparent, fixed-scope sprint pricing with **100% code IP ownership**:\n\n• **Focused Automations & AI Pipelines**: Typically $3,000 – $10,000.\n• **Substantial MVP or Web Platform**: Typically $15,000 – $35,000+.\n• **Enterprise Solutions & Dedicated Sprints**: Custom scoped to milestones.\n\nEvery project includes architecture design, clean handover, and post-launch support.",
         actions: [
@@ -217,19 +274,29 @@ export const Chatbot = () => {
             primary: true,
             action: () => {
               setIsOpen(false);
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              document
+                .getElementById("contact")
+                ?.scrollIntoView({ behavior: "smooth" });
             },
           },
           {
             label: "Schedule Free Call",
             icon: Calendar,
-            action: () => window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+            action: () =>
+              window.open("https://calendly.com/anvion-lab/30min", "_blank"),
           },
         ],
       };
     }
 
-    if (text.includes("timeline") || text.includes("how long") || text.includes("time") || text.includes("fast") || text.includes("duration") || text.includes("weeks")) {
+    if (
+      text.includes("timeline") ||
+      text.includes("how long") ||
+      text.includes("time") ||
+      text.includes("fast") ||
+      text.includes("duration") ||
+      text.includes("weeks")
+    ) {
       return {
         text: "Delivery timelines depend on scope:\n\n• **Focused AI automation or prototype**: 1 to 3 weeks.\n• **Full production MVP**: 4 to 8 weeks.\n• **Custom Enterprise Systems**: Phased roadmap with demonstrable sprint releases every 2 weeks.\n\nWe provide daily asynchronous updates and clear milestone demos.",
         actions: [
@@ -238,14 +305,17 @@ export const Chatbot = () => {
             icon: ArrowRight,
             action: () => {
               setIsOpen(false);
-              document.getElementById("process")?.scrollIntoView({ behavior: "smooth" });
+              document
+                .getElementById("process")
+                ?.scrollIntoView({ behavior: "smooth" });
             },
           },
           {
             label: "Book 30-Min Call",
             icon: Calendar,
             primary: true,
-            action: () => window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+            action: () =>
+              window.open("https://calendly.com/anvion-lab/30min", "_blank"),
           },
         ],
       };
@@ -258,20 +328,24 @@ export const Chatbot = () => {
           label: "Book 30-Min Strategy Call",
           icon: Calendar,
           primary: true,
-          action: () => window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+          action: () =>
+            window.open("https://calendly.com/anvion-lab/30min", "_blank"),
         },
         {
           label: "Start a Project Form",
           icon: ArrowRight,
           action: () => {
             setIsOpen(false);
-            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            document
+              .getElementById("contact")
+              ?.scrollIntoView({ behavior: "smooth" });
           },
         },
         {
           label: "Email contact@anvionlabs.com",
           icon: Mail,
-          action: () => window.location.href = "mailto:contact@anvionlabs.com",
+          action: () =>
+            (window.location.href = "mailto:contact@anvionlabs.com"),
         },
       ],
     };
@@ -294,12 +368,17 @@ export const Chatbot = () => {
     setIsTyping(true);
 
     // 1. Lead capture check: if user typed their email address, dispatch to contact@anvionlabs.com
-    const emailMatch = query.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const emailMatch = query.match(
+      /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/,
+    );
     if (emailMatch) {
       const email = emailMatch[0];
       fetch("https://formsubmit.co/ajax/contact@anvionlabs.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           Name: "Chatbot Visitor",
           "Work Email": email,
@@ -316,7 +395,8 @@ export const Chatbot = () => {
       const conversationHistory = newMessages
         .filter((m) => m.id !== "welcome-1")
         .map((m) => ({
-          role: (m.sender === "user" ? "user" : "assistant") as "user" | "assistant",
+          role: (m.sender === "user" ? "user" : "assistant") as
+            "user" | "assistant",
           content: m.text,
         }));
 
@@ -333,7 +413,10 @@ export const Chatbot = () => {
 
       setMessages((prev) => [...prev, botMessage]);
     } catch (err: unknown) {
-      console.warn("Groq API fallback triggered:", err instanceof Error ? err.message : err);
+      console.warn(
+        "Groq API fallback triggered:",
+        err instanceof Error ? err.message : err,
+      );
       // If Groq key is missing or failed, provide robust fallback response
       const fallback = getFallbackResponse(query);
       const botMessage: Message = {
@@ -359,26 +442,6 @@ export const Chatbot = () => {
 
   return (
     <>
-      {/* Floating Greeting Bubble (shows on load until clicked/dismissed) */}
-      {showGreetingBubble && !isOpen && (
-        <div className="fixed bottom-24 right-6 z-40 hidden sm:flex items-center gap-2.5 rounded-xl border border-emerald-500/25 bg-white/95 px-4 py-2.5 shadow-lg shadow-emerald-950/10 backdrop-blur-md animate-fade-in">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <p className="text-xs font-medium text-slate-800">
-            Ask our AI about custom automations & SaaS <strong className="text-emerald-700">Chat with us</strong> 👋
-          </p>
-          <button
-            onClick={() => setShowGreetingBubble(false)}
-            className="ml-1 text-slate-400 hover:text-slate-600 transition-colors"
-            aria-label="Dismiss greeting"
-          >
-            <X size={13} />
-          </button>
-        </div>
-      )}
-
       {/* Floating Chat Trigger Button - In Website's Signature Lightest Green / Emerald Palette */}
       <div className="fixed bottom-6 right-6 z-50">
         <button
@@ -390,7 +453,7 @@ export const Chatbot = () => {
             "bg-gradient-to-r from-emerald-400 via-emerald-500 to-green-400 text-slate-950",
             "border border-emerald-300/80 shadow-xl shadow-emerald-500/35",
             "hover:scale-110 hover:shadow-2xl hover:shadow-emerald-500/50 hover:from-emerald-300 hover:to-green-300",
-            "active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400/40"
+            "active:scale-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400/40",
           )}
         >
           {/* Subtle pulse glow around button */}
@@ -399,11 +462,17 @@ export const Chatbot = () => {
           )}
 
           {isOpen ? (
-            <X size={24} className="text-slate-950 transition-transform duration-300 rotate-0 group-hover:rotate-90" />
+            <X
+              size={24}
+              className="text-slate-950 transition-transform duration-300 rotate-0 group-hover:rotate-90"
+            />
           ) : (
             <>
               {/* Rounded Speech Bubble Icon matching user screenshot */}
-              <MessageSquare size={24} className="fill-slate-950/20 text-slate-950 transition-transform duration-300 group-hover:scale-110" />
+              <MessageSquare
+                size={24}
+                className="fill-slate-950/20 text-slate-950 transition-transform duration-300 group-hover:scale-110"
+              />
               {showNotificationBadge && (
                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-700 text-[10px] font-bold text-white shadow-sm ring-2 ring-white">
                   1
@@ -424,7 +493,7 @@ export const Chatbot = () => {
             "bottom-20 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[300px] max-h-[480px] h-[70vh]",
             // Glassmorphic light green styling
             "rounded-2xl border border-emerald-500/25 bg-white shadow-2xl shadow-slate-900/20",
-            "animate-in fade-in slide-in-from-bottom-5 duration-300"
+            "animate-in fade-in slide-in-from-bottom-5 duration-300",
           )}
         >
           {/* Header */}
@@ -435,9 +504,12 @@ export const Chatbot = () => {
                 <span className="absolute bottom-0 right-0 h-2 w-2 rounded-full border-2 border-white bg-emerald-500" />
               </div>
               <div>
-                <h3 className="font-bold text-[14px] text-slate-900 leading-tight">Anvion AI Agent</h3>
+                <h3 className="font-bold text-[14px] text-slate-900 leading-tight">
+                  Anvion AI Agent
+                </h3>
                 <p className="text-[12px] text-slate-500 flex items-center gap-1 mt-0.5">
-                  <Sparkles size={10} className="text-emerald-500" /> Online 24/7
+                  <Sparkles size={10} className="text-emerald-500" /> Online
+                  24/7
                 </p>
               </div>
             </div>
@@ -458,7 +530,8 @@ export const Chatbot = () => {
             <div className="border-b border-emerald-500/20 bg-emerald-50/95 p-4 text-xs animate-in fade-in duration-200">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5 font-semibold text-emerald-950">
-                  <Key size={14} className="text-emerald-700" /> Groq API Key Setup
+                  <Key size={14} className="text-emerald-700" /> Groq API Key
+                  Setup
                 </div>
                 <button
                   onClick={() => setShowKeyModal(false)}
@@ -468,7 +541,15 @@ export const Chatbot = () => {
                 </button>
               </div>
               <p className="mt-1.5 text-slate-600 leading-relaxed">
-                Add your Groq API key here or place <code className="rounded bg-white px-1 py-0.5 font-mono text-[10px] text-emerald-800">VITE_GROQ_API_KEY</code> in <code className="rounded bg-white px-1 py-0.5 font-mono text-[10px]">.env</code>.
+                Add your Groq API key here or place{" "}
+                <code className="rounded bg-white px-1 py-0.5 font-mono text-[10px] text-emerald-800">
+                  VITE_GROQ_API_KEY
+                </code>{" "}
+                in{" "}
+                <code className="rounded bg-white px-1 py-0.5 font-mono text-[10px]">
+                  .env
+                </code>
+                .
               </p>
               <div className="mt-2.5 flex gap-2">
                 <Input
@@ -488,7 +569,8 @@ export const Chatbot = () => {
               </div>
               {hasGroqKey && (
                 <p className="mt-2 flex items-center gap-1 text-[11px] text-emerald-800 font-medium">
-                  <Check size={12} className="text-emerald-600" /> Groq API Key is currently active.
+                  <Check size={12} className="text-emerald-600" /> Groq API Key
+                  is currently active.
                 </p>
               )}
             </div>
@@ -501,7 +583,7 @@ export const Chatbot = () => {
                 key={msg.id}
                 className={cn(
                   "flex flex-col gap-1.5 animate-in fade-in duration-200",
-                  msg.sender === "user" ? "items-end" : "items-start"
+                  msg.sender === "user" ? "items-end" : "items-start",
                 )}
               >
                 <div
@@ -509,14 +591,17 @@ export const Chatbot = () => {
                     "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm",
                     msg.sender === "user"
                       ? "bg-emerald-500 text-white rounded-br-sm"
-                      : "bg-white border border-slate-100 text-slate-700 shadow-slate-200/40"
+                      : "bg-white border border-slate-100 text-slate-700 shadow-slate-200/40",
                   )}
                 >
                   <div className="whitespace-pre-line">
                     {msg.text.split("\n").map((line, idx) => {
                       if (line.startsWith("• ")) {
                         return (
-                          <div key={idx} className="flex items-start gap-1.5 my-1">
+                          <div
+                            key={idx}
+                            className="flex items-start gap-1.5 my-1"
+                          >
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
                             <span>{line.replace("• ", "")}</span>
                           </div>
@@ -543,7 +628,7 @@ export const Chatbot = () => {
                               "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all",
                               act.primary
                                 ? "bg-gradient-to-r from-emerald-400 to-green-400 text-slate-950 shadow-sm hover:from-emerald-500 hover:to-green-500"
-                                : "bg-emerald-50 text-emerald-800 border border-emerald-300/80 hover:bg-emerald-100"
+                                : "bg-emerald-50 text-emerald-800 border border-emerald-300/80 hover:bg-emerald-100",
                             )}
                           >
                             {Icon && <Icon size={12} />}
@@ -557,7 +642,9 @@ export const Chatbot = () => {
 
                 <span className="text-[10px] text-muted-foreground px-1 flex items-center gap-1">
                   {msg.sender === "bot" && (
-                    <span className="font-mono text-[9px] text-emerald-700 font-medium">Groq</span>
+                    <span className="font-mono text-[9px] text-emerald-700 font-medium">
+                      Groq
+                    </span>
                   )}
                   • {msg.time}
                 </span>
@@ -568,9 +655,18 @@ export const Chatbot = () => {
             {isTyping && (
               <div className="flex items-center gap-2 bg-white border border-slate-100 rounded-2xl px-4 py-3 w-fit shadow-sm shadow-slate-200/40">
                 <div className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce"
+                    style={{ animationDelay: "0ms" }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce"
+                    style={{ animationDelay: "150ms" }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-bounce"
+                    style={{ animationDelay: "300ms" }}
+                  />
                 </div>
               </div>
             )}
@@ -621,15 +717,13 @@ export const Chatbot = () => {
                 disabled={!inputValue.trim() || isTyping}
                 className={cn(
                   "absolute right-1.5 h-7 w-7 rounded-full transition-all",
-                  "bg-emerald-500 text-white hover:bg-emerald-600 disabled:opacity-40 shadow-sm shadow-emerald-500/20"
+                  "bg-emerald-500 text-white hover:bg-emerald-600 disabled:opacity-40 shadow-sm shadow-emerald-500/20",
                 )}
                 aria-label="Send message"
               >
                 <Send size={13} className="-ml-0.5" />
               </Button>
             </form>
-            
-
           </div>
         </div>
       )}

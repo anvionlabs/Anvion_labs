@@ -1,8 +1,23 @@
 import { useRef, useState, useEffect } from "react";
 import {
-  Rocket, Layers3, Building2, BriefcaseBusiness, HeartPulse, Scale,
-  UsersRound, ShoppingCart, Landmark, Truck, GraduationCap, Factory,
-  Film, Plane, ShieldCheck, Cpu, ChevronLeft, ChevronRight,
+  Rocket,
+  Layers3,
+  Building2,
+  BriefcaseBusiness,
+  HeartPulse,
+  Scale,
+  UsersRound,
+  ShoppingCart,
+  Landmark,
+  Truck,
+  GraduationCap,
+  Factory,
+  Film,
+  Plane,
+  ShieldCheck,
+  Cpu,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 const audiences = [
@@ -10,7 +25,11 @@ const audiences = [
   { icon: Layers3, label: "SaaS Companies", category: "B2B Software" },
   { icon: Building2, label: "Growing Businesses", category: "Mid-Market" },
   { icon: BriefcaseBusiness, label: "Digital Agencies", category: "Services" },
-  { icon: HeartPulse, label: "Healthcare & Biotech", category: "Life Sciences" },
+  {
+    icon: HeartPulse,
+    label: "Healthcare & Biotech",
+    category: "Life Sciences",
+  },
   { icon: Scale, label: "Legal & Compliance", category: "Regulated" },
   { icon: UsersRound, label: "Professional Services", category: "Consulting" },
   { icon: ShoppingCart, label: "E-commerce & Retail", category: "Commerce" },
@@ -20,7 +39,11 @@ const audiences = [
   { icon: Factory, label: "Manufacturing", category: "Industrial" },
   { icon: Film, label: "Media & Entertainment", category: "Content" },
   { icon: Plane, label: "Hospitality & Travel", category: "Bookings" },
-  { icon: ShieldCheck, label: "Cybersecurity & IT", category: "Infrastructure" },
+  {
+    icon: ShieldCheck,
+    label: "Cybersecurity & IT",
+    category: "Infrastructure",
+  },
   { icon: Cpu, label: "AI & Hardware Labs", category: "Deep Tech" },
 ];
 
@@ -31,6 +54,22 @@ export const AudienceCarousel = () => {
   const startXRef = useRef(0);
   const scrollLeftRef = useRef(0);
 
+  const isVisibleRef = useRef(true);
+
+  // Pause when off-screen
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   // Smooth continuous auto-scrolling
   useEffect(() => {
     const container = scrollRef.current;
@@ -38,11 +77,17 @@ export const AudienceCarousel = () => {
 
     let animId: number;
     let lastTime: number | null = null;
-    const SPEED_PX_PER_SEC = 85; // Faster, energetic and smooth gliding speed
+    const SPEED_PX_PER_SEC = 85;
 
     const step = (time: number) => {
+      animId = requestAnimationFrame(step);
+      if (!isVisibleRef.current) {
+        lastTime = null;
+        return;
+      }
       if (lastTime === null) {
         lastTime = time;
+        return;
       }
       const dt = Math.min(0.05, (time - lastTime) / 1000);
       lastTime = time;
@@ -56,7 +101,6 @@ export const AudienceCarousel = () => {
           container.scrollLeft -= maxScroll;
         }
       }
-      animId = requestAnimationFrame(step);
     };
 
     animId = requestAnimationFrame(step);

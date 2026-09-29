@@ -1,5 +1,11 @@
 import { motion } from "motion/react";
-import { Bot, CalendarCheck, ContactRound, Database, MailCheck } from "lucide-react";
+import {
+  Bot,
+  CalendarCheck,
+  ContactRound,
+  Database,
+  MailCheck,
+} from "lucide-react";
 
 const steps = [
   { label: "Lead", detail: "New enquiry", icon: ContactRound },
@@ -134,8 +140,12 @@ const WorkflowVisual = () => (
                 </div>
 
                 <div className="relative z-10">
-                  <p className="text-sm font-bold text-foreground">{step.label}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{step.detail}</p>
+                  <p className="text-sm font-bold text-foreground">
+                    {step.label}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {step.detail}
+                  </p>
                 </div>
               </motion.div>
 

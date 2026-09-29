@@ -66,7 +66,7 @@
 }
 
 @keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(500%); } }
-.workflow-shell::after { content: ""; position: absolute; inset-block: 0; width: 18%; background: linear-gradient(90deg, transparent, hsl(var(--primary) / .08), transparent); animation: scan 7s linear infinite; pointer-events: none; }
+.workflow-shell::after { content: ""; position: absolute; inset-block: 0; width: 18%; background: linear-gradient(90deg, transparent, hsl(var(--primary) / .08), transparent); animation: scan 7s linear infinite; pointer-events: none; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -75,3 +75,23 @@
 /* Hide scrollbar for suggestion chips horizontal scroll */
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* Performance: GPU-accelerate common animated elements */
+.group:hover img, [class*="hover:-translate"], [class*="hover:scale"] {
+  will-change: transform;
+}
+
+/* Allow browser to skip rendering for offscreen sections */
+section {
+  contain: layout style;
+}
+
+/* Ensure canvas runs on GPU layer */
+canvas {
+  will-change: contents;
+}
+
+/* Smooth image rendering */
+img {
+  content-visibility: auto;
+}

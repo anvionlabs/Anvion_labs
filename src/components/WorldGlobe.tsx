@@ -13,9 +13,9 @@ interface Marker {
 
 interface ArcRoute {
   from: [number, number]; // [lat, lon]
-  to: [number, number];   // [lat, lon]
-  altitude: number;       // peak curve elevation ratio
-  speed: number;          // particle animation speed
+  to: [number, number]; // [lat, lon]
+  altitude: number; // peak curve elevation ratio
+  speed: number; // particle animation speed
 }
 
 const ARC_ROUTES: ArcRoute[] = [
@@ -32,13 +32,63 @@ const ARC_ROUTES: ArcRoute[] = [
 ];
 
 const MARKERS: Marker[] = [
-  { id: "india", name: "Priya K.", role: "Nova Agency", country: "India", lat: 20.59, lon: 78.96, isPrimary: true },
-  { id: "uk", name: "Sarah L.", role: "Bloom Digital", country: "United Kingdom", lat: 51.5, lon: -0.12 },
-  { id: "us", name: "David M.", role: "Vertex Tech", country: "United States", lat: 37.77, lon: -122.42 },
-  { id: "uae", name: "Tariq H.", role: "Crescent AI", country: "UAE", lat: 25.2, lon: 55.27 },
-  { id: "kenya", name: "Amina O.", role: "Apex Systems", country: "Kenya", lat: -1.29, lon: 36.82 },
-  { id: "singapore", name: "Kenji W.", role: "Nexus Labs", country: "Singapore", lat: 1.35, lon: 103.82 },
-  { id: "germany", name: "Lukas B.", role: "Kinetics Gmbh", country: "Germany", lat: 52.52, lon: 13.4 },
+  {
+    id: "india",
+    name: "Priya K.",
+    role: "Nova Agency",
+    country: "India",
+    lat: 20.59,
+    lon: 78.96,
+    isPrimary: true,
+  },
+  {
+    id: "uk",
+    name: "Sarah L.",
+    role: "Bloom Digital",
+    country: "United Kingdom",
+    lat: 51.5,
+    lon: -0.12,
+  },
+  {
+    id: "us",
+    name: "David M.",
+    role: "Vertex Tech",
+    country: "United States",
+    lat: 37.77,
+    lon: -122.42,
+  },
+  {
+    id: "uae",
+    name: "Tariq H.",
+    role: "Crescent AI",
+    country: "UAE",
+    lat: 25.2,
+    lon: 55.27,
+  },
+  {
+    id: "kenya",
+    name: "Amina O.",
+    role: "Apex Systems",
+    country: "Kenya",
+    lat: -1.29,
+    lon: 36.82,
+  },
+  {
+    id: "singapore",
+    name: "Kenji W.",
+    role: "Nexus Labs",
+    country: "Singapore",
+    lat: 1.35,
+    lon: 103.82,
+  },
+  {
+    id: "germany",
+    name: "Lukas B.",
+    role: "Kinetics Gmbh",
+    country: "Germany",
+    lat: 52.52,
+    lon: 13.4,
+  },
 ];
 
 function latLonToVector(lat: number, lon: number): [number, number, number] {
@@ -54,51 +104,234 @@ function latLonToVector(lat: number, lon: number): [number, number, number] {
 // Detailed geographic landmass polygons [lon, lat]
 const CONTINENTS: [number, number][][] = [
   // Africa
-  [[-17,14],[-17,21],[-13,28],[-5,36],[10,37],[25,32],[32,31],[35,27],[43,12],[51,12],[42,-4],[35,-20],[28,-33],[19,-34],[12,-18],[9,4],[0,6],[-15,11]],
+  [
+    [-17, 14],
+    [-17, 21],
+    [-13, 28],
+    [-5, 36],
+    [10, 37],
+    [25, 32],
+    [32, 31],
+    [35, 27],
+    [43, 12],
+    [51, 12],
+    [42, -4],
+    [35, -20],
+    [28, -33],
+    [19, -34],
+    [12, -18],
+    [9, 4],
+    [0, 6],
+    [-15, 11],
+  ],
   // Madagascar
-  [[43,-12],[50,-12],[50,-25],[44,-25]],
+  [
+    [43, -12],
+    [50, -12],
+    [50, -25],
+    [44, -25],
+  ],
   // Western & Central Europe
-  [[-9,36],[0,43],[4,48],[-4,48],[8,55],[10,58],[20,55],[25,60],[30,70],[35,68],[35,45],[40,42],[28,41],[23,38],[15,40],[0,42],[-9,39]],
+  [
+    [-9, 36],
+    [0, 43],
+    [4, 48],
+    [-4, 48],
+    [8, 55],
+    [10, 58],
+    [20, 55],
+    [25, 60],
+    [30, 70],
+    [35, 68],
+    [35, 45],
+    [40, 42],
+    [28, 41],
+    [23, 38],
+    [15, 40],
+    [0, 42],
+    [-9, 39],
+  ],
   // Scandinavia
-  [[5,58],[15,55],[25,71],[30,70],[20,65],[10,63],[5,58]],
+  [
+    [5, 58],
+    [15, 55],
+    [25, 71],
+    [30, 70],
+    [20, 65],
+    [10, 63],
+    [5, 58],
+  ],
   // United Kingdom & Ireland
-  [[-6,50],[1,52],[-2,58],[-6,56]],
-  [[-10,52],[-6,54],[-6,52],[-10,52]],
+  [
+    [-6, 50],
+    [1, 52],
+    [-2, 58],
+    [-6, 56],
+  ],
+  [
+    [-10, 52],
+    [-6, 54],
+    [-6, 52],
+    [-10, 52],
+  ],
   // Arabian Peninsula
-  [[35,30],[55,27],[60,22],[55,16],[44,12],[38,20]],
+  [
+    [35, 30],
+    [55, 27],
+    [60, 22],
+    [55, 16],
+    [44, 12],
+    [38, 20],
+  ],
   // India & South Asia
-  [[68,24],[72,32],[78,35],[88,28],[92,22],[85,20],[80,13],[77,8],[75,12],[72,19]],
+  [
+    [68, 24],
+    [72, 32],
+    [78, 35],
+    [88, 28],
+    [92, 22],
+    [85, 20],
+    [80, 13],
+    [77, 8],
+    [75, 12],
+    [72, 19],
+  ],
   // East Asia (China, Mongolia)
-  [[75,35],[85,45],[110,48],[130,48],[122,30],[115,22],[108,20],[100,15],[92,22],[88,28]],
+  [
+    [75, 35],
+    [85, 45],
+    [110, 48],
+    [130, 48],
+    [122, 30],
+    [115, 22],
+    [108, 20],
+    [100, 15],
+    [92, 22],
+    [88, 28],
+  ],
   // Russia / Siberia
-  [[35,68],[60,68],[100,75],[170,66],[175,60],[140,50],[110,48],[60,50],[35,55]],
+  [
+    [35, 68],
+    [60, 68],
+    [100, 75],
+    [170, 66],
+    [175, 60],
+    [140, 50],
+    [110, 48],
+    [60, 50],
+    [35, 55],
+  ],
   // Japan
-  [[130,32],[140,36],[145,44],[140,40]],
+  [
+    [130, 32],
+    [140, 36],
+    [145, 44],
+    [140, 40],
+  ],
   // Southeast Asia (Indochina)
-  [[95,20],[108,20],[108,10],[104,1],[100,6],[98,12]],
+  [
+    [95, 20],
+    [108, 20],
+    [108, 10],
+    [104, 1],
+    [100, 6],
+    [98, 12],
+  ],
   // Indonesia & Malaysia
-  [[95,5],[115,-8],[125,-8],[140,-5],[130,0],[105,5]],
+  [
+    [95, 5],
+    [115, -8],
+    [125, -8],
+    [140, -5],
+    [130, 0],
+    [105, 5],
+  ],
   // Australia
-  [[114,-22],[115,-34],[135,-35],[150,-38],[153,-28],[145,-15],[135,-12],[125,-15]],
+  [
+    [114, -22],
+    [115, -34],
+    [135, -35],
+    [150, -38],
+    [153, -28],
+    [145, -15],
+    [135, -12],
+    [125, -15],
+  ],
   // New Zealand
-  [[166,-46],[178,-38],[175,-35],[168,-42]],
+  [
+    [166, -46],
+    [178, -38],
+    [175, -35],
+    [168, -42],
+  ],
   // North America (Canada & US)
-  [[-168,65],[-160,71],[-130,70],[-80,75],[-60,60],[-55,48],[-70,42],[-75,35],[-80,25],[-97,26],[-105,20],[-115,30],[-124,40],[-125,50],[-140,60],[-165,60]],
+  [
+    [-168, 65],
+    [-160, 71],
+    [-130, 70],
+    [-80, 75],
+    [-60, 60],
+    [-55, 48],
+    [-70, 42],
+    [-75, 35],
+    [-80, 25],
+    [-97, 26],
+    [-105, 20],
+    [-115, 30],
+    [-124, 40],
+    [-125, 50],
+    [-140, 60],
+    [-165, 60],
+  ],
   // Mexico & Central America
-  [[-115,30],[-97,26],[-90,20],[-80,8],[-77,8],[-85,15],[-105,20]],
+  [
+    [-115, 30],
+    [-97, 26],
+    [-90, 20],
+    [-80, 8],
+    [-77, 8],
+    [-85, 15],
+    [-105, 20],
+  ],
   // Greenland
-  [[-55,60],[-20,70],[-20,83],[-60,83],[-55,75]],
+  [
+    [-55, 60],
+    [-20, 70],
+    [-20, 83],
+    [-60, 83],
+    [-55, 75],
+  ],
   // South America
-  [[-77,8],[-60,10],[-50,0],[-35,-5],[-35,-10],[-40,-22],[-50,-30],[-58,-35],[-65,-45],[-70,-55],[-75,-50],[-73,-40],[-72,-30],[-70,-20],[-80,-5]],
+  [
+    [-77, 8],
+    [-60, 10],
+    [-50, 0],
+    [-35, -5],
+    [-35, -10],
+    [-40, -22],
+    [-50, -30],
+    [-58, -35],
+    [-65, -45],
+    [-70, -55],
+    [-75, -50],
+    [-73, -40],
+    [-72, -30],
+    [-70, -20],
+    [-80, -5],
+  ],
 ];
 
 function isPointInPolygon(point: [number, number], vs: [number, number][]) {
-  const x = point[0], y = point[1];
+  const x = point[0],
+    y = point[1];
   let inside = false;
   for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
-    const xi = vs[i][0], yi = vs[i][1];
-    const xj = vs[j][0], yj = vs[j][1];
-    const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+    const xi = vs[i][0],
+      yi = vs[i][1];
+    const xj = vs[j][0],
+      yj = vs[j][1];
+    const intersect =
+      yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
     if (intersect) inside = !inside;
   }
   return inside;
@@ -107,8 +340,8 @@ function isPointInPolygon(point: [number, number], vs: [number, number][]) {
 // Generate the grid of land dots
 function generateWorldDots(): [number, number][] {
   const dots: [number, number][] = [];
-  const latStep = 3.2;
-  const lonStep = 3.2;
+  const latStep = 4;
+  const lonStep = 4;
 
   for (let lat = -58; lat <= 72; lat += latStep) {
     for (let lon = -180; lon <= 180; lon += lonStep) {
@@ -132,14 +365,30 @@ interface WorldGlobeProps {
 
 export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeMarker, setActiveMarker] = useState<Marker>(MARKERS[0]);
   const activeMarkerRef = useRef<Marker>(MARKERS[0]);
-  const rotationRef = useRef<number>(-0.6); // Initial angle highlighting Africa & India
+  const rotationRef = useRef<number>(-0.6);
   const isDraggingRef = useRef<boolean>(false);
   const startXRef = useRef<number>(0);
   const startRotationRef = useRef<number>(0);
   const autoRotateRef = useRef<boolean>(true);
   const pulseTimeRef = useRef<number>(0);
+  const isVisibleRef = useRef<boolean>(true);
+
+  // Pause canvas when off-screen for major perf gain
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Keep activeMarkerRef in sync without restarting canvas render loop
   useEffect(() => {
@@ -165,13 +414,22 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
 
     let animId: number;
     let lastTime: number | null = null;
-    const ROTATION_SPEED = 0.65; // radians per second for smooth, energetic uniform rotation
+    const ROTATION_SPEED = 0.65;
+    const MIN_FRAME_MS = 33; // Cap at ~30fps for canvas
 
     const render = (now: number) => {
+      animId = requestAnimationFrame(render);
+      if (!isVisibleRef.current) {
+        lastTime = null;
+        return;
+      }
       if (lastTime === null) {
         lastTime = now;
+        return;
       }
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const elapsed = now - lastTime;
+      if (elapsed < MIN_FRAME_MS) return;
+      const dt = Math.min(0.05, elapsed / 1000);
       lastTime = now;
 
       // Perfectly uniform continuous rotation
@@ -229,7 +487,7 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
         radius * 0.1,
         cx,
         cy,
-        radius
+        radius,
       );
       sphereBg.addColorStop(0, "rgba(255, 255, 255, 0.98)");
       sphereBg.addColorStop(0.55, "rgba(248, 250, 252, 0.92)");
@@ -310,7 +568,7 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
         vx: number,
         vy: number,
         vz: number,
-        altRatio: number
+        altRatio: number,
       ): [number, number, number] => {
         const r = radius * altRatio;
         const sinR = Math.sin(rotation);
@@ -329,14 +587,19 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
       ARC_ROUTES.forEach((route, routeIdx) => {
         const v1 = latLonToVector(route.from[0], route.from[1]);
         const v2 = latLonToVector(route.to[0], route.to[1]);
-        const dot = Math.max(-1, Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]));
+        const dot = Math.max(
+          -1,
+          Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]),
+        );
         const omega = Math.acos(dot);
         const sinOmega = Math.sin(omega);
 
         const interpolate = (t: number): [number, number, number] => {
           let vx: number, vy: number, vz: number;
           if (omega < 0.001 || sinOmega < 0.001) {
-            vx = v1[0]; vy = v1[1]; vz = v1[2];
+            vx = v1[0];
+            vy = v1[1];
+            vz = v1[2];
           } else {
             const s0 = Math.sin((1 - t) * omega) / sinOmega;
             const s1 = Math.sin(t * omega) / sinOmega;
@@ -351,7 +614,7 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
         // Draw the curved arc path line
         ctx.beginPath();
         let hasDrawn = false;
-        const segments = 40;
+        const segments = 24;
         for (let i = 0; i <= segments; i++) {
           const t = i / segments;
           const [x, y, z] = interpolate(t);
@@ -373,22 +636,21 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
         ctx.setLineDash([]); // Reset line dash
 
         // Draw animated traveling light pulse along the curve
-        const beamProgress = ((pulseTimeRef.current * route.speed + routeIdx * 0.25) % 1);
+        const beamProgress =
+          (pulseTimeRef.current * route.speed + routeIdx * 0.25) % 1;
         const [bx, by, bz] = interpolate(beamProgress);
 
         if (bz > 0) {
           const bnz = Math.max(0, bz / radius);
 
-          // Glowing tail particles
-          for (let trail = 1; trail <= 3; trail++) {
-            const trailT = Math.max(0, beamProgress - trail * 0.025);
-            const [tx, ty, tz] = interpolate(trailT);
-            if (tz > 0) {
-              ctx.beginPath();
-              ctx.arc(cx + tx, cy + ty, Math.max(0.8, 2.2 - trail * 0.5), 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(110, 231, 183, ${(0.35 / trail * bnz).toFixed(3)})`;
-              ctx.fill();
-            }
+          // Glowing tail particle (single)
+          const trailT = Math.max(0, beamProgress - 0.03);
+          const [tx, ty, tz] = interpolate(trailT);
+          if (tz > 0) {
+            ctx.beginPath();
+            ctx.arc(cx + tx, cy + ty, 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(110, 231, 183, ${(0.3 * bnz).toFixed(3)})`;
+            ctx.fill();
           }
 
           // Beam outer glow
@@ -484,8 +746,6 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
       ctx.stroke();
 
       ctx.restore();
-
-      animId = requestAnimationFrame(render);
     };
 
     animId = requestAnimationFrame(render);
@@ -514,7 +774,10 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
     autoRotateRef.current = true;
 
     // Detect click to select marker
-    const dist = Math.hypot(e.clientX - startXRef.current, e.clientY - startYRef.current);
+    const dist = Math.hypot(
+      e.clientX - startXRef.current,
+      e.clientY - startYRef.current,
+    );
     if (dist < 6 && canvasRef.current) {
       const rect = canvasRef.current.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
@@ -576,7 +839,13 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
   };
 
   return (
-    <div className={cn("relative flex items-center justify-center select-none", className)}>
+    <div
+      ref={containerRef}
+      className={cn(
+        "relative flex items-center justify-center select-none",
+        className,
+      )}
+    >
       {/* Floating Info Tooltip Card in Lightish Green */}
       <div
         className="absolute top-2 right-2 md:top-4 md:right-4 z-20 rounded-2xl border border-emerald-500/20 bg-white/95 px-4 py-3 shadow-xl shadow-slate-200/60 backdrop-blur-md transition-all duration-300 pointer-events-auto hover:scale-105"
@@ -584,10 +853,16 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
       >
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-          <p className="font-display text-sm font-semibold text-slate-900">{activeMarker.name}</p>
+          <p className="font-display text-sm font-semibold text-slate-900">
+            {activeMarker.name}
+          </p>
         </div>
-        <p className="mt-0.5 text-xs text-slate-500 font-medium pl-4">{activeMarker.role}</p>
-        <p className="mt-0.5 text-xs font-bold text-emerald-700 pl-4">{activeMarker.country}</p>
+        <p className="mt-0.5 text-xs text-slate-500 font-medium pl-4">
+          {activeMarker.role}
+        </p>
+        <p className="mt-0.5 text-xs font-bold text-emerald-700 pl-4">
+          {activeMarker.country}
+        </p>
       </div>
 
       {/* Outer Glow Halo in Lightish Green */}
@@ -596,7 +871,8 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
         style={{
           width: size * 0.88,
           height: size * 0.88,
-          background: "radial-gradient(circle, rgba(167, 243, 208, 0.5) 0%, rgba(52, 211, 153, 0.2) 50%, transparent 70%)",
+          background:
+            "radial-gradient(circle, rgba(167, 243, 208, 0.5) 0%, rgba(52, 211, 153, 0.2) 50%, transparent 70%)",
           filter: "blur(24px)",
         }}
       />
@@ -605,7 +881,12 @@ export const WorldGlobe = ({ className, size = 480 }: WorldGlobeProps) => {
       <canvas
         ref={canvasRef}
         className="relative z-10 cursor-grab active:cursor-grabbing"
-        style={{ width: size, height: size, maxWidth: "100%", maxHeight: "100%" }}
+        style={{
+          width: size,
+          height: size,
+          maxWidth: "100%",
+          maxHeight: "100%",
+        }}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}

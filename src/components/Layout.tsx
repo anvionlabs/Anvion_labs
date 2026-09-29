@@ -1,7 +1,8 @@
-import { ReactNode } from "react";
+import { ReactNode, lazy, Suspense } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import Chatbot from "./Chatbot";
+
+const Chatbot = lazy(() => import("./Chatbot"));
 
 interface LayoutProps {
   children: ReactNode;
@@ -13,7 +14,9 @@ const Layout = ({ children }: LayoutProps) => {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
-      <Chatbot />
+      <Suspense fallback={null}>
+        <Chatbot />
+      </Suspense>
     </div>
   );
 };
