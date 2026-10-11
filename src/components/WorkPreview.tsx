@@ -5,6 +5,7 @@ interface WorkPreviewProps {
   index: number;
   accent: string;
   link?: string;
+  image?: string;
 }
 
 export default function WorkPreview({
@@ -12,8 +13,18 @@ export default function WorkPreview({
   index,
   accent,
   link,
+  image,
 }: WorkPreviewProps) {
   const getMockupImage = () => {
+    if (image) return image;
+    if (name === "SaaSCRM" || name === "SaaS CRM")
+      return "/mockups/saascrm_mockup.png";
+    if (name === "Roventa" || name === "Roventa Shop")
+      return "/mockups/roventa_mockup.jpg";
+    if (name === "Reet's CRM" || name === "Reet CRM")
+      return "/mockups/reet_crm_mockup.jpg";
+    if (name === "MasalaKing" || name === "Bharat Restaurant" || name === "Bharat")
+      return "/mockups/masalaking_mockup.jpg";
     if (name === "Leads Flow")
       return "/mockups/leads_flow_mockup_1790670806575.jpg";
     if (name === "ReijonixAI")

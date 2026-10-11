@@ -35,6 +35,7 @@ import ContactForm from "@/components/ContactForm";
 import WorldGlobe from "@/components/WorldGlobe";
 import AudienceCarousel from "@/components/AudienceCarousel";
 import WorkPreview from "@/components/WorkPreview";
+import WorkCrawler from "@/components/WorkCrawler";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -124,7 +125,55 @@ const principles = [
   ],
 ];
 
-const work = [
+const work: {
+  name: string;
+  type: string;
+  description: string;
+  tags: string[];
+  accent: string;
+  link: string;
+  image?: string;
+}[] = [
+  {
+    name: "SaaSCRM",
+    type: "All-in-One CRM Platform",
+    description:
+      "Comprehensive multi-vertical CRM platform engineered for all business models—featuring unified pipelines, sales tracking, deals, billing, and operational automation.",
+    tags: ["All-in-One CRM", "Sales Pipelines", "Business Ops"],
+    accent: "from-emerald-400/25 to-teal-400/10",
+    link: "https://saascrm.site/demo",
+    image: "/mockups/saascrm_mockup.png",
+  },
+  {
+    name: "Roventa",
+    type: "E-Commerce & Retail",
+    description:
+      "Direct-to-consumer e-commerce storefront for beauty and personal care, featuring curated catalogs, seamless cart flows, and conversion-optimized checkout.",
+    tags: ["E-Commerce", "D2C Brand", "Retail Platform"],
+    accent: "from-emerald-400/25 to-teal-400/10",
+    link: "https://roventa-shop.com/",
+    image: "/mockups/roventa_mockup.jpg",
+  },
+  {
+    name: "Reet's CRM",
+    type: "Corporate Gifting CRM",
+    description:
+      "Specialized B2B gifting CRM to manage high-volume corporate enquiries, quotation workflows, custom hampers, and multi-city delivery fulfilment.",
+    tags: ["B2B CRM", "Pipeline & Orders", "Fulfilment Ops"],
+    accent: "from-emerald-400/25 to-teal-400/10",
+    link: "https://reet-crm.vercel.app/",
+    image: "/mockups/reet_crm_mockup.jpg",
+  },
+  {
+    name: "MasalaKing",
+    type: "Restaurant & Food Tech",
+    description:
+      "Modern hospitality and digital ordering platform featuring interactive menus, spice heat selectors, online table booking, and quick-cart checkout.",
+    tags: ["Hospitality", "Online Ordering", "Table Booking"],
+    accent: "from-emerald-400/25 to-teal-400/10",
+    link: "https://restaurant-black-pi-23.vercel.app/",
+    image: "/mockups/masalaking_mockup.jpg",
+  },
   {
     name: "Leads Flow",
     type: "Voice Automation",
@@ -535,69 +584,14 @@ const Index = () => (
           <Button
             asChild
             variant="outline"
-            className="mb-16 w-fit rounded-lg font-semibold"
+            className="mb-10 w-fit rounded-lg font-semibold"
           >
             <a href="#contact">
               Discuss a similar project <ArrowRight />
             </a>
           </Button>
         </div>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {work.map((item, index) => (
-            <article
-              key={item.name}
-              className="group overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-            >
-              <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block focus:outline-none"
-              >
-                <WorkPreview
-                  name={item.name}
-                  index={index}
-                  accent={item.accent}
-                  link={item.link}
-                />
-              </a>
-              <div className="p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[10px] font-semibold uppercase text-emerald-700">
-                    {item.type}
-                  </p>
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-50 px-2 py-1 font-mono text-[9px] uppercase text-emerald-800 transition-colors hover:bg-emerald-100"
-                    >
-                      Live Project <ExternalLink size={10} />
-                    </a>
-                  ) : (
-                    <span className="rounded border border-border bg-slate-50 px-2 py-1 font-mono text-[9px] uppercase text-muted-foreground">
-                      Case Study
-                    </span>
-                  )}
-                </div>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {item.description}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded border border-border bg-slate-50 px-2.5 py-1 text-[10px] font-medium text-slate-600"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <WorkCrawler projects={work} />
       </div>
     </section>
 

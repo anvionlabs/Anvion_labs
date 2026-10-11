@@ -16,6 +16,102 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "saas-crm",
+    title: "SaaS CRM Platform",
+    category: "CRM & Business Automation",
+    description:
+      "Engineered an all-in-one CRM and modular business operations platform covering unified pipelines, sales tracking, deals, billing, and operational automation.",
+    context:
+      "Businesses across multiple verticals (clinics, agencies, freelancers, B2B SaaS) struggle with fragmented CRM tools, disconnected billing, and high administrative overhead. They needed a unified, highly adaptable CRM kit.",
+    strategy:
+      "Architected a modular CRM platform driven by flexible vertical ASTs. Designed unified pipelines for sales, leads, activity tracking, invoicing, and integrations.",
+    execution: [
+      "Engineered full CRM suite covering leads, deals, contacts, pipeline stages, and analytics",
+      "Created vertical-specific modules (Clinic, Agency, Freelancer, E-commerce, Stripe billing)",
+      "Implemented automated follow-ups, activity logs, and real-time conversion metrics",
+      "Built interactive live demo environment with multi-currency checkout support",
+    ],
+    impact:
+      "Consolidated multi-tool software stacks into a single operational system, accelerating client onboarding and boosting sales pipeline visibility.",
+    metrics: [
+      { value: "100%", label: "Pipeline Visibility", variant: "positive" },
+      { value: "All-in-1", label: "CRM Types Covered", variant: "positive" },
+      { value: "Live", label: "Interactive Demo", variant: "neutral" },
+    ],
+  },
+  {
+    slug: "roventa-ecommerce",
+    title: "Roventa E-Commerce",
+    category: "D2C & E-Commerce Engineering",
+    description:
+      "Architected and deployed a high-converting beauty and skincare e-commerce platform with fast catalog navigation and frictionless checkout.",
+    context:
+      "A fast-growing beauty and personal care brand needed a modern, mobile-first digital storefront to scale direct-to-consumer sales, showcase product rituals, and maximize basket conversion rates.",
+    strategy:
+      "Implemented an optimized e-commerce architecture focusing on mobile page speed, visual product storytelling, rapid add-to-bag interactions, and secure localized checkout.",
+    execution: [
+      "Designed elegant luxury visual identity and brand catalog hierarchy",
+      "Engineered responsive product gallery, variant pickers, and sticky cart flows",
+      "Integrated fast payment gateways and automated order tracking pipelines",
+      "Optimized Core Web Vitals for mobile shoppers across pan-India delivery networks",
+    ],
+    impact:
+      "Delivered a seamless shopping experience resulting in increased average order value (AOV) and sub-2s mobile page load performance.",
+    metrics: [
+      { value: "<1.8s", label: "Mobile Page Load", variant: "positive" },
+      { value: "+38%", label: "Checkout Conversion", variant: "positive" },
+      { value: "Live", label: "Storefront", variant: "neutral" },
+    ],
+  },
+  {
+    slug: "reets-gifting-crm",
+    title: "Reet's Corporate Gifting CRM",
+    category: "CRM & B2B Operations",
+    description:
+      "Engineered an end-to-end B2B corporate gifting CRM managing custom quotes, lead pipeline stages, order batching, and multi-city delivery tracking.",
+    context:
+      "A fast-scaling corporate gifting enterprise faced operational bottlenecks handling seasonal holiday surges, manual quotation calculations, and tracking bulk deliveries across 20+ cities.",
+    strategy:
+      "Developed a custom CRM featuring Kanban-style deal stages, dynamic quote generators with tier pricing, automated salesperson routing, and shipment dispatch monitors.",
+    execution: [
+      "Engineered full pipeline dashboard tracking enquiries, pending quotations, and production milestones",
+      "Created automated quotation calculator with recipient volume tiers and custom branding add-ons",
+      "Built multi-city delivery logistics tracker with real-time status updates",
+      "Integrated automated email acknowledgements and 24-hour follow-up queues",
+    ],
+    impact:
+      "Eliminated order processing delays during peak festival campaigns and improved quotation turnaround speed by 65%.",
+    metrics: [
+      { value: "65%", label: "Faster Turnaround", variant: "positive" },
+      { value: "20+", label: "Cities Supported", variant: "neutral" },
+      { value: "Live", label: "Production System", variant: "positive" },
+    ],
+  },
+  {
+    slug: "masalaking-restaurant",
+    title: "MasalaKing Dining Platform",
+    category: "Hospitality & Food Tech",
+    description:
+      "Engineered a digital hospitality experience with an interactive spice-level menu, table reservation engine, and frictionless quick-order cart flows.",
+    context:
+      "A premier Indian dining restaurant required a cohesive online presence to handle table reservations, showcase traditional culinary heritage, and streamline digital take-out orders.",
+    strategy:
+      "Crafted a rich dark-themed web platform focused on appetite appeal, responsive table booking with guest counts, and real-time kitchen preparation timers.",
+    execution: [
+      "Built dynamic menu categorizer with dish ingredient profiles and custom spice heat meters",
+      "Engineered automated table booking system with instant guest confirmations",
+      "Implemented responsive quick-cart drawer and online takeaway order pipelines",
+      "Integrated virtual restaurant ambiance and dining space gallery",
+    ],
+    impact:
+      "Boosted online table reservations by 52% and reduced order placement time for pickup customers.",
+    metrics: [
+      { value: "+52%", label: "Table Bookings", variant: "positive" },
+      { value: "30-40m", label: "Prep Time", variant: "neutral" },
+      { value: "Live", label: "Dining Portal", variant: "positive" },
+    ],
+  },
+  {
     slug: "seo-engine",
     title: "SEO Engine",
     category: "Organic Growth",
