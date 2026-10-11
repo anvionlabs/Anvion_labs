@@ -226,17 +226,7 @@ export default function WorkCrawler({ projects }: WorkCrawlerProps) {
   return (
     <div className="w-full">
       {/* Crawler & Controls Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-            {projects.length} Featured Projects
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="text-xs text-muted-foreground">
-            {viewMode === "crawler" ? "Slide or drag horizontally to view all" : "Grid layout"}
-          </span>
-        </div>
-
+      <div className="mb-6 flex items-center justify-end gap-4">
         <div className="flex items-center gap-2">
           {/* View mode toggle */}
           <div className="flex items-center rounded-lg border border-border bg-white p-0.5 shadow-sm">
@@ -342,16 +332,11 @@ export default function WorkCrawler({ projects }: WorkCrawlerProps) {
           </div>
 
           {/* Progress Indicator Track */}
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <div className="relative h-1 flex-1 rounded-full bg-slate-200/80 overflow-hidden">
-              <div
-                className="absolute left-0 top-0 bottom-0 rounded-full bg-emerald-600 transition-all duration-150"
-                style={{ width: `${Math.max(10, scrollProgress)}%` }}
-              />
-            </div>
-            <span className="font-mono text-[11px] text-muted-foreground whitespace-nowrap hidden sm:inline">
-              Scroll or drag to view all {projects.length} projects
-            </span>
+          <div className="mt-5 relative h-1 w-full rounded-full bg-slate-200/80 overflow-hidden">
+            <div
+              className="absolute left-0 top-0 bottom-0 rounded-full bg-emerald-600 transition-all duration-150"
+              style={{ width: `${Math.max(10, scrollProgress)}%` }}
+            />
           </div>
         </div>
       ) : (
