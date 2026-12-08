@@ -238,6 +238,16 @@ const work: {
     link: "https://zepaste.vercel.app/",
     image: "/mockups/zepaste_mockup.jpg",
   },
+  {
+    name: "QuickMeal",
+    type: "Food Delivery Marketplace",
+    description:
+      "Neighborhood restaurant marketplace for discovering local burgers, pizza, tacos, ramen, and sushi—built for fast delivery, location-based browsing, and quick pickup.",
+    tags: ["Marketplace", "Food Delivery", "Local Stores"],
+    accent: "from-orange-400/25 to-amber-400/10",
+    link: "https://chow-chow-lilac.vercel.app/",
+    image: "/mockups/quickmeal_mockup.jpg",
+  },
 ];
 
 const faqs = [
