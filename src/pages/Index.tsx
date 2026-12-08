@@ -239,7 +239,7 @@ const work: {
     image: "/mockups/zepaste_mockup.jpg",
   },
   {
-    name: "QuickMeal",
+    name: "Chow Chow",
     type: "Food Delivery Marketplace",
     description:
       "Neighborhood restaurant marketplace for discovering local burgers, pizza, tacos, ramen, and sushi—built for fast delivery, location-based browsing, and quick pickup.",
