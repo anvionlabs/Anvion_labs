@@ -190,7 +190,7 @@ const work: {
       "AI interview preparation platform featuring resume analysis, interactive coaching, and real-time AI assistance.",
     tags: ["AI Copilot", "Coaching", "GenAI"],
     accent: "from-teal-400/20 to-emerald-400/10",
-    link: "https://reijonixai.com/",
+    link: "https://reijonix-ai-woad.vercel.app/",
   },
   {
     name: "Housiland",
@@ -208,7 +208,7 @@ const work: {
       "Hiring and job intelligence platform focused on identifying, scoring, and organizing hiring opportunities.",
     tags: ["Intelligence", "Hiring", "Data"],
     accent: "from-teal-400/20 to-green-400/5",
-    link: "https://www.hirerank.online/",
+    link: "https://hiring-tau-six.vercel.app/",
   },
   {
     name: "NxtRole",
@@ -226,7 +226,17 @@ const work: {
       "Wedding vendor marketplace connecting customers with verified vendors through search, booking, and workflows.",
     tags: ["Marketplace", "Booking", "SaaS"],
     accent: "from-teal-400/20 to-emerald-400/10",
-    link: "https://www.utsav-ly.com/",
+    link: "https://wedding-zeta-one-77.vercel.app/",
+  },
+  {
+    name: "Zepaste CRM",
+    type: "Fleet & Event Automation",
+    description:
+      "Executive fleet and event automation CRM featuring a Kanban lead pipeline, PDF quotation builder, WhatsApp & email workflows, and an AI concierge assistant.",
+    tags: ["Fleet CRM", "AI Concierge", "Automation"],
+    accent: "from-emerald-400/25 to-teal-400/10",
+    link: "https://zepaste.vercel.app/",
+    image: "/mockups/zepaste_mockup.jpg",
   },
 ];
 
