@@ -77,7 +77,7 @@ const Header = () => {
           {/* Right Actions (CTA & Mobile Menu Button) */}
           <div className="flex items-center gap-2 z-10">
             <a
-              href="https://calendly.com/anvion-lab/30min"
+              href="https://calendly.com/anvion-lab/new-meeting"
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
@@ -152,7 +152,7 @@ const Header = () => {
                 </a>
               ))}
               <a
-                href="https://calendly.com/anvion-lab/30min"
+                href="https://calendly.com/anvion-lab/new-meeting"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}

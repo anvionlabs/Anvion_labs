@@ -382,7 +382,7 @@ const Index = () => (
             >
               <Button asChild size="xl" className="rounded-lg font-semibold">
                 <a
-                  href="https://calendly.com/anvion-lab/30min"
+                  href="https://calendly.com/anvion-lab/new-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -871,7 +871,7 @@ const Index = () => (
                   className="mt-3 rounded-lg font-semibold shadow-md shadow-emerald-500/20"
                 >
                   <a
-                    href="https://calendly.com/anvion-lab/30min"
+                    href="https://calendly.com/anvion-lab/new-meeting"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

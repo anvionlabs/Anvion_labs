@@ -78,7 +78,7 @@ export const Chatbot = () => {
         icon: Calendar,
         primary: true,
         action: () =>
-          window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+          window.open("https://calendly.com/anvion-lab/new-meeting", "_blank"),
       },
       {
         label: "Start a Project",
@@ -154,7 +154,7 @@ export const Chatbot = () => {
         icon: Calendar,
         primary: true,
         action: () =>
-          window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+          window.open("https://calendly.com/anvion-lab/new-meeting", "_blank"),
       });
     }
 
@@ -218,7 +218,7 @@ export const Chatbot = () => {
             icon: Calendar,
             primary: true,
             action: () =>
-              window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+              window.open("https://calendly.com/anvion-lab/new-meeting", "_blank"),
           },
         ],
       };
@@ -283,7 +283,7 @@ export const Chatbot = () => {
             label: "Schedule Free Call",
             icon: Calendar,
             action: () =>
-              window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+              window.open("https://calendly.com/anvion-lab/new-meeting", "_blank"),
           },
         ],
       };
@@ -315,7 +315,7 @@ export const Chatbot = () => {
             icon: Calendar,
             primary: true,
             action: () =>
-              window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+              window.open("https://calendly.com/anvion-lab/new-meeting", "_blank"),
           },
         ],
       };
@@ -329,7 +329,7 @@ export const Chatbot = () => {
           icon: Calendar,
           primary: true,
           action: () =>
-            window.open("https://calendly.com/anvion-lab/30min", "_blank"),
+            window.open("https://calendly.com/anvion-lab/new-meeting", "_blank"),
         },
         {
           label: "Start a Project Form",

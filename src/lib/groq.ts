@@ -13,7 +13,7 @@ Anvion Labs is a premier modern engineering agency specializing in:
 
 Key Business Details:
 - Official Contact Email: contact@anvionlabs.com (always direct visitors here for custom quotes, inquiries, and proposals).
-- Free Strategy Call: 30-minute technical roadmap & scoping session at https://calendly.com/anvion-lab/30min.
+- Free Strategy Call: 30-minute technical roadmap & scoping session at https://calendly.com/anvion-lab/new-meeting.
 - Pricing Model: Transparent sprint-based pricing with 100% Code IP ownership. Focused automations typically $3,000 – $10,000; MVPs and full platforms typically $15,000 – $35,000+.
 - Delivery Time: Focused prototypes in 1-3 weeks; production MVPs in 4-8 weeks. Bi-weekly demos and transparent GitHub handoffs.
 - Global Collaboration: Remote-first team working across US (EST/PST), UK (GMT), and global business hours with daily asynchronous updates.
