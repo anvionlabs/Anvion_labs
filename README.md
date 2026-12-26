@@ -1,6 +1,6 @@
 # Remix of Content Strategist Portfolio Website Template
 
-📊 PROMPT PARA O LOVABLE — CONTENT MARKETER PORTFOLIO
+PROMPT PARA O LOVABLE — CONTENT MARKETER PORTFOLIO
 Template 5 — Growth System, Not Content
 
 Crie um website de portfólio para um Content Marketer focado em crescimento, onde conteúdo é tratado como sistema estratégico, não como produção isolada.
