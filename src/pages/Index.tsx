@@ -36,6 +36,7 @@ import WorldGlobe from "@/components/WorldGlobe";
 import AudienceCarousel from "@/components/AudienceCarousel";
 import WorkPreview from "@/components/WorkPreview";
 import WorkCrawler from "@/components/WorkCrawler";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -614,6 +615,8 @@ const Index = () => (
         <WorkCrawler projects={work} />
       </div>
     </section>
+
+    <TestimonialsSection />
 
     <section className="section-pad">
       <div className="section-container">
